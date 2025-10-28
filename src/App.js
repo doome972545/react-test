@@ -8,11 +8,9 @@ import Card from "./components/Card";
 function App() {
   const context = useContext(AppContext);
   const [query, setQuery] = useState("");
-
   useEffect(() => {
-    let pokemonDetails = [];
     getPokemonList().then((data) => {
-      pokemonDetails = data.results.map((item) => {
+      const pokemonDetails = data.results.map((item) => {
         return axios.get(item.url).then((response) => response.data);
       });
       Promise.all(pokemonDetails).then((values) => {
