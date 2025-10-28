@@ -1,0 +1,35 @@
+.container {
+  display: grid;
+  padding: 1rem;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1rem;
+}
+
+.card {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 10px;
+  text-align: center;
+  grid-column: span 3;
+  box-shadow: 0 0 5px #72a1de8d;
+}
+
+.card img {
+  width: 150px;
+  height: 150px;
+}
+.card h1 {
+  font-weight: 500;
+  font-size: 1.5rem;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  transition: all 0.5s linear;
+}
+
+@media screen and (max-width: 1000px) {
+  .card {
+    grid-column: span 6;
+  }
+}
